@@ -1,0 +1,61 @@
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# C / C++ / 构建产物
+*.o
+*.obj
+*.so
+*.dll
+*.exe
+*.out
+build/
+cmake-build-*/
+
+# EDA / FPGA / IC 仿真常见临时文件
+*.log
+*.jou
+*.str
+*.wdb
+*.vcd
+*.fsdb
+*.wlf
+*.vstf
+*.ucdb
+work/
+simv*
+csrc/
+DVEfiles/
+verdiLog/
+novas.*
+.Xil/
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+db/
+incremental_db/
+output_files/
+simulation/
+
+# 压缩包与大体积二进制文件（按需调整）
+*.zip
+*.rar
+*.7z
+*.tar.gz

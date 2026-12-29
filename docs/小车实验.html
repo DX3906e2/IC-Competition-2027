@@ -1,0 +1,405 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>飞腾派 V3 · 零基础入门</title><style>body{font:17px/1.85 system-ui,'Microsoft YaHei';color:#173453;max-width:900px;margin:auto;padding:4vw}h1{font-size:clamp(28px,5vw,46px)}h2{border-top:2px solid #16857e;padding-top:22px;margin-top:56px}a,h2,b,strong{color:#006960}a{font-weight:bold}section,pre{background:#eff7f6;padding:20px;border-radius:16px;overflow:auto}label{display:block;margin:10px 0}input{accent-color:#077970;width:42%}button{border:none;background:#075e5a;color:white;padding:9px 16px;border-radius:8px;cursor:pointer}svg{display:block;width:100%}table{width:100%;border-collapse:collapse;font-size:16px;display:block;overflow:auto}th{background:#163854;color:white}td,th{text-align:left;padding:10px;min-width:95px;border-bottom:1px solid #cadae2}tr:nth-child(even){background:#f4f7fa}code{background:#edf3f6;overflow-wrap:anywhere}@media print{h2,tr{break-inside:avoid}button{display:none}}</style><body><h1>飞腾派 V3 零基础入门</h1>
+<p><strong>第一次学嵌入式？先试着让一辆虚拟小车从 0 mm 停到 100 mm。</strong> 你不用会写程序，也不用先买板子。跟着小车走一遍，就能理解飞腾杯项目里谁下指令、谁管电机、怎样证明控制足够准时。</p>
+<p><a href="#lab">先做实验</a> · <a href="#domains">看懂双域</a> · <a href="#board">第一次用板</a> · <a href="#build">从单域到双域</a> · <a href="#measure">测量与答辩</a> · <a href="#lookup">按问题查原文</a></p>
+<h2 id="lab">01　小车怎样知道自己到了？</h2>
+<p>假设你让小车向前走到刻度 100。只告诉它“转一秒”属于<strong>开环</strong>，换一块更粗糙的地面就可能走不到。给车轮加一个能记录转动的传感器，叫<strong>编码器</strong>。程序用读数估算位置，重新决定下一步走多远，这就形成了<strong>闭环</strong>。如果车轮打滑，车轮转动也未必能代表车身实际位移。</p>
+<p><strong>先在纸上算三步。</strong> 每轮走剩余距离的一半。第一轮从 0 到 50，第二轮从 50 到 75，第三轮到 87.5。即使目标没变，每次给出的动作也在变。</p>
+<section><b>虚拟实验台 · 12 轮位置控制</b>
+<div id="controls"></div><button onclick="resetLab()">恢复初始值</button>
+<svg viewBox="0 0 600 205" role="img" aria-label="横轴为轮数，纵轴为位置"></svg>
+<div id="result" aria-live="polite"></div></section>
+<script>
+const el=id=>document.getElementById(id);
+let fields=[['goal','目标位置',10,200,10,100,'mm'],['gain','动作比例',0,2,.1,.5,''],['delay','交替周期偏差',0,400,10,0,'μs']];
+for(let [id,name,min,max,step,value,u] of fields)el('controls').innerHTML+='<label>'+name+' <input oninput="run()" type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"><output id="'+id+'v"></output> '+u+'</label>';
+function resetLab(){fields.forEach(f=>el(f[0]).value=f[5]);run()}
+function run(){
+let [g,k,j]=fields.map(([id])=>Number(el(id+'v').textContent=el(id).value));
+let a=[0];for(let i=0;i<12;i++)a.push(a[i]+k*(g-a[i]));
+let y=v=>170-140*v/Math.max(g,...a);
+document.querySelector('svg').innerHTML='<path d="M45 15V170H565" stroke="#64748b" fill="none"/><path d="M45 '+y(g)+'H565" stroke="#bd5219" stroke-dasharray="6 4"/><text x="0" y="'+y(g)+'">'+g+'</text><polyline fill="none" stroke="#087773" stroke-width="3" points="'+a.map((v,i)=>[45+i*43,y(v)].join(',')).join(' ')+'"/>'+a.map((v,i)=>'<circle cx="'+(45+i*43)+'" cy="'+y(v)+'" r="4" fill="#087773"/><text x="'+(40+i*43)+'" y="194">'+i+'</text>').join('');
+el('result').innerHTML='橙虚线为目标，绿线为位置。横轴为轮数，单位为 mm 的位置读数见下。<br>前 3 轮　<b>'+a.slice(1,4).map(x=>+x.toFixed(3)).join(' → ')+' mm</b>　 第 12 轮约 '+a[12].toFixed(3)+' mm<br>间隔交替为 '+(1000+j)+' / '+(1000-j)+' μs，最大绝对偏差 '+j+' μs，峰峰值 '+2*j+' μs。'
+}run()
+</script>
+
+<table>
+<thead>
+<tr>
+<th>试一试</th>
+<th>你应该看到什么</th>
+<th>这说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标 100，比例 0.5</td>
+<td>第 3 轮位置 87.5</td>
+<td>每轮先读当前位置，再算偏差</td>
+</tr>
+<tr>
+<td>比例改成 1.2</td>
+<td>先到 120，再退到 96</td>
+<td>超过目标叫超调，误差为负时要往回走</td>
+</tr>
+<tr>
+<td>比例改成 2</td>
+<td>位置在 0 和 200 间反复变化</td>
+<td>动作过大会振荡</td>
+</tr>
+<tr>
+<td>恢复 0.5，增大时间偏差</td>
+<td>位置序列不变，触发间隔变得不均匀</td>
+<td>按轮数看轨迹，可能漏掉时间问题</td>
+</tr>
+</tbody>
+</table>
+<p>每轮的规则是 <code>误差 = 目标 − 当前位置</code>，<code>下一位置 = 当前位置 + 比例 × 误差</code>。比例常写成 Kp。这里假设每次都能精确执行位移，忽略惯性、摩擦、限速和延迟。真实系统需要按时间计算运动，不能把这一公式的输出直接送到电机。实验里的时间序列是人为构造的，浏览器没有测量飞腾派性能。</p>
+<p><strong>过关题</strong>　目标改为 40，当前位置是 60，比例 0.5。下一步该往哪走？误差为 −20，动作是 −10，下一位置为 50。能解释负号，就可以往下读。</p>
+<h2 id="domains">02　把每一步交给谁？</h2>
+<p><strong>飞腾派 V3</strong> 是一整块能运行操作系统的电脑板。<strong>E2000Q</strong> 是板上的主要芯片，里面集成了几个处理器核心和管理外设的电路，这类芯片叫 SoC。把芯片、内存、存储接口等做在同一块板上的小电脑叫 SBC。芯片支持某种功能，还要看板子有没有把信号接到能用的插口。</p>
+<table>
+<thead>
+<tr>
+<th>小车任务</th>
+<th>谁做</th>
+<th>交给下一步的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入目的地，画曲线，保存记录</td>
+<td>管理域，通常运行 Linux</td>
+<td>带编号和单位的目标位置</td>
+</tr>
+<tr>
+<td>定时读位置，计算偏差，检查限位</td>
+<td>实时域，可用实时操作系统 RTOS 或直接运行程序</td>
+<td>驱动器能理解的控制指令</td>
+</tr>
+<tr>
+<td>给电机提供合适的电流</td>
+<td>电机驱动器</td>
+<td>车轮运动</td>
+</tr>
+<tr>
+<td>测量转了多少</td>
+<td>编码器和计数电路</td>
+<td>计数值回到实时域</td>
+</tr>
+<tr>
+<td>告诉操作者是否到达</td>
+<td>实时域回传，管理域显示</td>
+<td>实际位置、状态、错误码</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一芯双域</strong>就是让同一颗芯片上的两组计算资源各管一类任务。界面偶尔晚刷新一帧，通常仍能看懂。控制程序晚读一次位置，却可能错过刹车时机。实时性要看是否赶上规定时间，平均运行很快也可能偶尔超时。</p>
+<p>管理域只在目标变化时发新命令，实时域在命令有效期内按自己的时钟反复计算。这样画图卡住时，控制循环仍能独立工作。双方要事先约定命令有效期、心跳和断联后的处理方式。</p>
+<h3>遇到这些词，先把它翻成一个问题</h3>
+<table>
+<thead>
+<tr>
+<th>词</th>
+<th>它回答什么问题</th>
+<th>小车上的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU 核心</td>
+<td>哪个执行单元跑程序？</td>
+<td>给周期任务留出计算资源</td>
+</tr>
+<tr>
+<td>DDR / Cache</td>
+<td>数据放哪里，怎样更快读取？</td>
+<td>两域共享内存时要确保读到对方的新数据</td>
+</tr>
+<tr>
+<td>中断 IRQ</td>
+<td>外设有事件怎么通知 CPU？</td>
+<td>定时器到点后通知程序</td>
+</tr>
+<tr>
+<td>GPIO / PWM</td>
+<td>如何控制电平或周期波形？</td>
+<td>开关信号 / 按驱动器要求输出脉冲</td>
+</tr>
+<tr>
+<td>UART / CAN</td>
+<td>数据怎么在设备间传递？</td>
+<td>调试文字 / 支持相应协议的驱动器通信</td>
+</tr>
+<tr>
+<td>AMP / Jailhouse</td>
+<td>多套程序如何分配和隔离资源？</td>
+<td>AMP 描述分工方式，Jailhouse 是可选的分区工具</td>
+</tr>
+<tr>
+<td>OpenAMP / RPMsg</td>
+<td>不同系统的程序怎样交换消息？</td>
+<td>发送编号 7 的目标，收到同编号的回复</td>
+</tr>
+</tbody>
+</table>
+<p>第一次读到这里就够了。核心频率、缓存容量和寄存器地址等到选平台、排查性能时再查。</p>
+<h2 id="board">03　第一次拿到开发板</h2>
+<p><strong>没有板子</strong>就先跳到下一节练习消息和测试记录。<strong>有板子但没有系统</strong>，先记录板上型号、版本和启动介质，向提供板卡的一方取得匹配的系统镜像、启动说明和登录方式。镜像是用于安装系统的文件。写入前核对目标存储设备并备份，错选磁盘会覆盖数据。</p>
+<p>初次启动先不接电机、驱动器和自制扩展板。按对应版本手册核对供电、散热、启动设置和显示接口。已有桌面系统时，接好显示器和键盘，启动后打开“终端”。下面命令在<strong>板子的 Linux 终端</strong>逐行输入，每行输完按回车。Windows 电脑上的 PowerShell 只会显示电脑自己的信息。</p>
+<pre><code class="language-sh">uname -m
+cat /etc/os-release
+lscpu
+free -m
+lsblk
+ip link
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>看哪里</th>
+<th>怎么判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uname -m</td>
+<td>运行架构</td>
+<td>常见输出 aarch64，表示 64 位 Arm。若是 x86_64，先确认登录对象</td>
+</tr>
+<tr>
+<td>cat /etc/os-release</td>
+<td>PRETTY_NAME</td>
+<td>记下系统和版本，后续按版本找软件</td>
+</tr>
+<tr>
+<td>lscpu</td>
+<td>在线 CPU 列表</td>
+<td>核对当前系统看得见的核心。不能单凭编号认定大小核</td>
+</tr>
+<tr>
+<td>free -m</td>
+<td>Mem 行 total</td>
+<td>系统可见内存，可能扣除了预留区域，不能直接当作焊接容量</td>
+</tr>
+<tr>
+<td>lsblk</td>
+<td>挂载点 / 所在行</td>
+<td>找到根文件系统所在设备，启动固件可能位于别处</td>
+</tr>
+<tr>
+<td>ip link</td>
+<td>接口名和状态</td>
+<td>看系统是否识别网口。识别到网口不等于联网成功</td>
+</tr>
+</tbody>
+</table>
+<p><strong>如果卡住</strong>，黑屏先查显示器输入源、启动介质和板卡手册。提示 command not found 时记录缺失的命令和系统版本，精简镜像可能没有对应工具。提示权限不足时先确认任务需要什么权限。此阶段不修改启动文件、引脚或系统分区。</p>
+<p><strong>过关标准</strong>　能说出板卡版本、系统、在线核心、可见内存和根文件系统位置，并保留一次能复现的启动记录。</p>
+<h2 id="build">04　怎样一步步做出双域演示？</h2>
+<p>先在电脑上用两张纸分别扮演管理域和实时域。双方只看自己收到的消息。练习用整数微米表示位置，1000 微米等于 1 毫米。下面是自定义教学消息，接入项目时再确定实际格式。</p>
+<pre><code class="language-text">管理域发出    SET   seq=7  target_um=100000
+实时域确认    ACK   seq=7  state=ACCEPTED
+实时域报告    DATA  seq=7  actual_um=50000
+实时域报告    DATA  seq=7  actual_um=75000
+</code></pre>
+<p>编号 seq 用于对应请求和回复。ACK 只表示接受，不能把它显示为已到达。比如练习中可约定连续三次绝对误差不超过 1 mm 才报告到达。比例 0.5 时第 7 轮首次进入范围，第 9 轮才满足连续三次。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>动手任务</th>
+<th>通过条件</th>
+<th>失败先查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 单程序</td>
+<td>在电脑重复第 1 节公式</td>
+<td>前三轮与手算一致</td>
+<td>单位、正负号、初始值</td>
+</tr>
+<tr>
+<td>2 双程序</td>
+<td>管理端发目标，另一端用模拟值回复</td>
+<td>同一编号可以追踪全程</td>
+<td>消息字段、长度、单位</td>
+</tr>
+<tr>
+<td>3 双域通信</td>
+<td>找到与板卡和系统匹配的开发包，先跑其消息回显示例</td>
+<td>发 7 回 7，重复测试并记录丢包</td>
+<td>两域是否启动、端点名称、共享内存配置</td>
+</tr>
+<tr>
+<td>4 周期执行</td>
+<td>把模拟位置计算放进实时域，记录触发时刻</td>
+<td>管理端忙时仍有连续记录</td>
+<td>周期内是否打印、等待回复或争用资源</td>
+</tr>
+<tr>
+<td>5 外设验证</td>
+<td>暂不接电机，用仪器核对空载波形</td>
+<td>频率、极性、电平与接口手册一致</td>
+<td>引脚复用、驱动占用、测量基准</td>
+</tr>
+<tr>
+<td>6 实物联调</td>
+<td>在实验室指导下核验驱动器、限位和独立急停，再做受限行程测试</td>
+<td>能安全停止，异常可追溯</td>
+<td>先停机，再核对方向、反馈和保护</td>
+</tr>
+</tbody>
+</table>
+<p><strong>主动制造三种软件异常。</strong> 重发编号 7，检查是否重复执行。发送超过模拟行程的目标，检查是否拒绝。停止发送心跳，检查模拟状态能否进入预设的安全状态。真实停机方式取决于机械负载和驱动器，软件超时不能代替独立保护。</p>
+<h3>真正改配置前，先填这张表</h3>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>谁负责</th>
+<th>怎样验证</th>
+<th>尚缺资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调试串口</td>
+<td>初期留给 Linux</td>
+<td>启动日志连续</td>
+<td>实时域日志出口</td>
+</tr>
+<tr>
+<td>定时器与中断</td>
+<td>实时域候选</td>
+<td>回调计数持续增长</td>
+<td>对应中断号及归属</td>
+</tr>
+<tr>
+<td>通信内存</td>
+<td>双方按约定访问</td>
+<td>回显序号和内容一致</td>
+<td>地址、大小、缓存策略</td>
+</tr>
+<tr>
+<td>输出引脚</td>
+<td>确认后独占</td>
+<td>空载测波形</td>
+<td>针脚号、复用、电平、有效极性</td>
+</tr>
+</tbody>
+</table>
+<p>一根针脚可以承担多种功能，选择当前功能叫<strong>引脚复用</strong>。Linux 通过<strong>设备树</strong>了解硬件布局。DTS 是人能读的源文件，DTB 是系统加载的二进制文件。修改源文件后还要确认启动时加载了哪一份。</p>
+<p>把一个设备在 Linux 中标成 disabled，只是让相应设备通常不再由该驱动接管。还要核对寄存器映射、中断、时钟、复位、内存和引脚归属。预留内存本身也不会建立通信。仓库没有配套的可启动双域镜像和完整板级配置，原文地址示例不可直接烧录。</p>
+<h2 id="measure">05　怎么证明运行准时？</h2>
+<p>假设目标是每 1000 微秒启动一次。微秒写成 μs，1000 μs 等于 1 ms。记录同一时钟下的四次启动时刻。</p>
+<table>
+<thead>
+<tr>
+<th>第几次</th>
+<th>时刻 μs</th>
+<th>与上一次相隔 μs</th>
+<th>间隔减目标 μs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1000</td>
+<td>1000</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2010</td>
+<td>1010</td>
+<td>+10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3000</td>
+<td>990</td>
+<td>−10</td>
+</tr>
+</tbody>
+</table>
+<p>平均间隔恰好 1000 μs，最大绝对周期偏差却有 10 μs，峰峰值为 10 − (−10) = 20 μs。<strong>周期抖动</strong>问的是每次间隔稳不稳。<strong>执行耗时</strong>问的是一次计算花多久。<strong>端到端时延</strong>问的是从指定输入到指定输出隔了多久。</p>
+<p>例如同一仪器记录到输入沿在 2010 μs，输出沿在 2090 μs，这两个测点间的时延为 80 μs。两域时钟未同步时不能直接相减。若只测到收到回复，就写明是往返时间。</p>
+<p><strong>做一次可比较的实验。</strong> 固定版本、目标周期、采样数量和测点。先测空闲，再让管理域持续刷新图表，重复采集。周期内先存时间戳，结束后统一导出。保存原始记录、最坏样本和超时次数。没有规定截止时间时，先定义实验口径再统计超时。</p>
+<table>
+<thead>
+<tr>
+<th>工况</th>
+<th>目标周期</th>
+<th>有效间隔数</th>
+<th>最大绝对偏差</th>
+<th>峰峰值</th>
+<th>超时次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管理域空闲</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+<tr>
+<td>连续刷新图表</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+</tbody>
+</table>
+<p>答辩时按“控制了什么、两域怎样分工、在哪里测量、最坏一次怎样、异常如何处理”讲。用真实记录替换练习数字。本文的 100 mm、1 ms 和到达判据均为教学设定，比赛要求请核对<a href="https://univ.ciciec.com/phytium.html">当届赛题指南</a>。</p>
+<h2 id="lookup">06　按问题找进阶知识</h2>
+<table>
+<thead>
+<tr>
+<th>现在遇到的问题</th>
+<th>原文位置</th>
+<th>读完做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手里的板子和芯片有什么区别</td>
+<td>第 1、2 章</td>
+<td>区分芯片能力与板上接口</td>
+</tr>
+<tr>
+<td>插口和存储能否同时使用</td>
+<td>第 3、7 章</td>
+<td>对照实板版本列出可用接口</td>
+</tr>
+<tr>
+<td>两域如何分核、串口给谁</td>
+<td>第 4 章</td>
+<td>画出资源分配表</td>
+</tr>
+<tr>
+<td>引脚怎么切换、系统为何抢设备</td>
+<td>第 5 章</td>
+<td>核对设备树与实际归属</td>
+</tr>
+<tr>
+<td>电机、编码器如何接入</td>
+<td>第 6 章</td>
+<td>对照手册画信号方向和保护电路</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/DX3906e2/IC-Competition-2027/blob/main/docs/飞腾派V3与E2000硬件架构及飞腾杯开发知识体系.md">打开原始进阶文档</a> · <a href="https://github.com/DX3906e2/IC-Competition-2027/blob/main/docs/第十一届集创赛完整赛题整理.md">查看仓库赛题整理</a></p>
+<p>建议把资源表和波形存入 <code>02_硬件与仿真</code>，把通信协议、代码及原始日志存入 <code>03_软件与算法</code>。初赛材料用一张系统图、一段演示和一组对照数据说明完成度。</p></body></html>

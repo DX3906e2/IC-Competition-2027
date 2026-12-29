@@ -1,0 +1,496 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>飞腾派 V3 与 E2000Q · 运动控制读本</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203849;font:17px/1.95 "Microsoft YaHei",system-ui,sans-serif;--t:#076e65;--n:#15374b;--line:#dce5e7}a{color:var(--t);text-decoration:none}a:hover{text-decoration:underline}header{position:sticky;top:0;z-index:4;background:white;border-bottom:1px solid var(--line)}header>div,.layout{max-width:1210px;margin:auto;display:flex;padding:0 32px}header>div{align-items:center;justify-content:space-between;min-height:75px}header b{font-size:19px;letter-spacing:.5px;color:var(--n)}header b:before{content:"";display:inline-block;width:13px;height:13px;background:var(--t);border-radius:4px;margin-right:13px;box-shadow:4px 4px #acd6cc}header a,button{font:600 15px/1.4 inherit;color:var(--n);padding:9px 16px;border-radius:7px;font-size:15px}header a.active{color:white;background:var(--n)}button{border:1px solid var(--line);background:white;cursor:pointer;font-family:inherit}nav{position:sticky;top:76px;overflow:auto;height:calc(100vh - 76px);flex:0 0 244px;padding:24px 20px 40px 0;border-right:1px solid var(--line)}nav h3,.eyebrow{font-size:13px;color:#607786;letter-spacing:1px;font-weight:bold}nav h3{margin:20px 12px 4px}nav a{display:block;color:#304b5d;font-size:15px;padding:6px 10px;border-radius:6px}nav a.active,nav a:hover{background:#e7f4ef;color:#05695f;text-decoration:none}em,i{font-style:normal;font-family:Consolas,monospace;color:#117b70;font-size:.88em;margin-right:13px}input{width:100%;border:1px solid #cbd8dd;border-radius:8px;padding:11px 10px;font-size:15px;outline-color:var(--t)}main{width:100%;min-width:0;padding:43px 0 100px 6%;max-width:855px}h1,h2,h3{line-height:1.5;color:var(--n)}h1{font-size:clamp(26px,3vw,35px);margin:8px 0 20px}article h3,#refs h3{font-size:22px;margin:42px 0 12px}h3,section{scroll-margin-top:105px}p{margin:14px 0}strong,.eyebrow{color:var(--t)}svg{width:100%;height:auto;display:block}figure{margin:26px 0 18px;border-radius:11px;border:1px solid var(--line);overflow:hidden}figcaption,.note{font-size:14px;line-height:1.8;color:#536b7b}figcaption{padding:12px 19px}.scroll,pre{overflow:auto}table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.7}td,th{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf0f3}td:first-child{font-weight:600;width:23%}li{margin-bottom:10px}pre{background:var(--n);color:white;padding:15px}details{background:#fdf5e8;color:#7b4d1c;border-radius:8px;padding:15px 20px;margin:34px 0 15px}summary{font-weight:600;cursor:pointer}footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;margin-top:32px}#tree section{display:grid;grid-template-columns:155px 1fr;gap:18px 32px;border-top:1px solid var(--line);padding:26px 0}#tree h2{grid-row:1/5;margin:0;font-size:20px}#tree section div{padding-left:20px;border-left:2px solid #98cec4}#tree a,#matches a{display:block;font-size:15px}#tree a:not(.root):before{content:"└　";color:#8ba2ad}#tree a.root,#atlas a{font-size:19px;font-weight:bold}#tree p{font-size:15px;margin:5px 0;color:#59717e}#atlas section{margin:28px 0 60px}#atlas figure{margin:12px 0}#matches a{padding:16px 0;border-bottom:1px solid var(--line)}#matches span{display:block;color:#495f6f}mark{background:#ffe3a8}#menu{display:none}
+@media(max-width:900px){header>div,.layout{padding:0 16px}header>div{flex-wrap:wrap;padding:10px 16px;gap:8px}header b{font-size:16px}#menu{display:block;font-size:14px;padding:6px 12px}header div div{display:flex;justify-content:space-between;width:100%}header a{padding:5px 9px;font-size:14px}nav{display:none;position:fixed;top:104px;bottom:0;height:auto;width:min(340px,96vw);background:white;z-index:3;box-shadow:0 14px 32px #20384933;left:0;padding:15px}nav.open{display:block}main{padding:24px 0 80px}body{font-size:16px}h3,section{scroll-margin-top:120px}article h3{font-size:20px}td,th{padding:8px;font-size:14px;overflow-wrap:anywhere}#tree section{display:block}#tree section div{margin-top:18px}figcaption{padding:9px 12px}figure{cursor:zoom-in}figure.big{overflow:auto}figure.big svg{width:680px}figure.big figcaption{display:none}}
+@media print{header,nav,footer,#tree,#atlas,#matches{display:none!important}.layout,article[hidden],#refs[hidden],article{display:block!important;padding:0}main{padding:0}article{break-before:page}article:first-child{break-before:auto}h3{break-after:avoid}figure,tr{break-inside:avoid}.scroll{overflow:visible}body{font-size:12pt}}
+</style><header><div><b>飞腾派 V3　/　E2000Q</b><button id="menu">目录 · 搜索</button><div><a id="read" href="#c1">教材</a><a href="#tree">知识树</a><a href="#atlas">图解手册</a><a href="#refs">资料来源</a></div></div></header>
+<div class="layout"><nav><input type="search" placeholder="查概念，例如 DMA" aria-label="搜索教材"><div><h3>认识计算机</h3><a href="#c1"><em>01</em>从一块板到一套系统</a><a href="#c2"><em>02</em>核心与数据流</a><a href="#c3"><em>03</em>开机与板上资源</a><h3>从计算到运动</h3><a href="#c4"><em>04</em>运动控制与反馈</a><a href="#c5"><em>05</em>接口与扩展电路</a><a href="#c6"><em>06</em>设备树与引脚</a><h3>一芯双域</h3><a href="#c7"><em>07</em>一芯双域与隔离</a><a href="#c8"><em>08</em>共享内存与消息</a><h3>测量与验证</h3><a href="#c9"><em>09</em>时序与性能测量</a><a href="#c10"><em>10</em>项目实施与排查</a></div></nav><main><article id="c1"><div class="eyebrow">第 01 章　 /　 认识计算机　 /　 从一块板到一套系统</div><h1>飞腾派到底是什么？</h1><p>拿到飞腾派，先找到三个东西：板上的主芯片、存储卡槽、连接外部设备的插口。它们分别回答<strong>谁执行程序、程序平时存在哪、计算结果怎样传出去</strong>。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="13" y="12" width="694" height="244" rx="9" fill="white" stroke="#cad7dc"/><text x="135" y="45" text-anchor="middle" fill="#193850" font-size="20" font-weight="700">飞腾派 V3  ·  整板</text><rect x="32" y="62" width="404" height="174" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="227" y="96" text-anchor="middle" fill="#08766c" font-size="20" font-weight="700">E2000Q  ·  主芯片</text><rect x="49" y="114" width="194" height="102" rx="9" fill="#193850" stroke="#193850"/><text x="146.0" y="165.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">四个 CPU 核心</text><text x="146.0" y="187.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">执行指令</text><rect x="258" y="114" width="160" height="102" rx="9" fill="white" stroke="#cad7dc"/><text x="338.0" y="165.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">控制器</text><text x="338.0" y="187.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">管理输入输出</text><rect x="470" y="62" width="214" height="76" rx="9" fill="white" stroke="#cad7dc"/><text x="577.0" y="100.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">DDR4 内存</text><text x="577.0" y="122.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">存放运行数据</text><rect x="470" y="160" width="214" height="76" rx="9" fill="#fff0df" stroke="#efd1ac"/><text x="577.0" y="198.0" text-anchor="middle" fill="#af591d" font-size="19" font-weight="600">板上连接器</text><text x="577.0" y="220.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">连接外部设备</text></svg><figcaption><strong>图 01　板与芯片的包含关系</strong>　从外框往里读。板上除了主芯片，还有独立的内存和连接器。</figcaption></figure><h3 id="c1-1"><i>1.1</i>开发板、芯片和核心</h3>
+<p><strong>飞腾派 V3</strong> 是整块开发板的名称。处理器、内存以及连接显示器、网线和其他设备的接口都装在同一块电路板上。这样的电脑叫单板计算机，英文缩写是 SBC。V3 表示板卡版本。</p>
+<p><strong>E2000Q</strong> 是项目文档使用的主芯片型号。它把执行指令的核心、访问内存的控制器、收发信号的电路等集成到一颗芯片中。这种集成方式叫片上系统，简称 SoC。系列名 E2000 不能代替完整型号去查核心数。</p>
+<p><strong>CPU 核心</strong>负责逐条执行计算机指令。比如屏幕上的位置从 80 变到 92，具体的减法、比较和数据处理由核心执行。芯片还需要其他电路才能把数字变成外部设备能接收的信号。</p>
+<h3 id="c1-2"><i>1.2</i>软件放在哪一层</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>名字</th>
+<th>对应什么</th>
+<th>你会在什么时候遇到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Armv8</td>
+<td>处理器理解的指令体系</td>
+<td>下载程序，要选对处理器架构</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>管理硬件和程序运行的内核</td>
+<td>查某个设备有没有被系统识别</td>
+</tr>
+<tr>
+<td>Ubuntu、openKylin</td>
+<td>包含内核、工具等的发行版</td>
+<td>安装系统、查软件包</td>
+</tr>
+<tr>
+<td>运动控制程序</td>
+<td>实现具体任务的应用</td>
+<td>给移动平台设目标、读位置</td>
+</tr>
+</tbody>
+</table></div>
+<p>一台常见的单片机小板可以由一份固件直接管理全部硬件。换到这套项目，还要考虑多套程序怎样分工、哪个系统管理某个设备。这是后面需要学习“域”的原因。</p>
+<h3 id="c1-3"><i>1.3</i>用一个动作串起来</h3>
+<p>在屏幕输入 100 毫米，界面程序把这个数交给控制程序。控制程序比较目标和当前读数，算出动作，再通过芯片里的控制器、板上的连接器，把指令交给外部驱动器。<strong>软件提供规则，硬件执行和传递结果。</strong></p><details><summary>想一想　芯片规格中写着有串口，板上就一定有可用的串口插座吗？</summary><p>不一定。先查这组信号是否被引出，再看它在当前系统中是否已分配给其他功能。</p></details><p class="note">依据　硬件规格书 4、6 页　<a href="#refs">查来源 ↗</a></p><footer><a href="#tree">查看知识树</a><a href="#c2">下一章　→</a></footer></article><article id="c2"><div class="eyebrow">第 02 章　 /　 认识计算机　 /　 核心与数据流</div><h1>程序运行时，数据放在哪？</h1><p>很多人看到“4 核、4 GB、1.8 GHz”会把它们都当成速度。<strong>核心数描述有多少个执行单元，GB 描述容量，GHz 描述时钟频率。</strong> 三个数回答不同的问题。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="32" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="128.0" y="71.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">采集设备</text><text x="128.0" y="93.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">接收样本</text><rect x="262.0" y="32" width="196.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="360.0" y="71.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">DMA</text><text x="360.0" y="93.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">搬运数据</text><defs><marker id="p2-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M226.0 71h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p2-7)"/><rect x="494.0" y="32" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="592.0" y="71.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">DDR</text><text x="592.0" y="93.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">保存样本</text><defs><marker id="p2-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M458.0 71h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p2-12)"/><rect x="262" y="164" width="196" height="74" rx="9" fill="#193850" stroke="#193850"/><text x="360.0" y="201.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">CPU 核心</text><text x="360.0" y="223.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">处理样本</text><defs><marker id="p2-17" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M360 110V161" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p2-17)"/><text x="286" y="143" text-anchor="middle" fill="#af591d" font-size="16" font-weight="500">传输完成</text><defs><marker id="p2-20" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M592 110V201H461" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p2-20)"/><text x="522" y="183" text-anchor="middle" fill="#08766c" font-size="16" font-weight="500">读取样本</text></svg><figcaption><strong>图 02　一次采样的数据路径</strong>　实线表示数据移动，虚线表示事件通知。图中选择了支持 DMA 的采集设备。</figcaption></figure><h3 id="c2-1"><i>2.1</i>四核怎样理解</h3>
+<p>规格书列出两颗 FTC664 和两颗 FTC310，最高主频分别为 1.8 GHz 和 1.5 GHz。两类核心组合在一起，所以叫异构四核。一个核心可以轮流执行许多任务，四个核心可以让多项工作并行。</p>
+<p>频率高意味着单位时间有更多时钟周期。程序有时要等待内存或外设，一次计算也可能需要多个时钟周期。仅凭主频不能推出任务一定能在 1 毫秒内完成。</p>
+<h3 id="c2-2"><i>2.2</i>同一条记录会出现在哪里</h3>
+<p>假设传感器刚测到位置 80 毫米。这个数进入计算机后，可能先留在运行内存中，随后被 CPU 读取，最后写成文件。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>存了什么</th>
+<th>断电后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>microSD 或 eMMC</td>
+<td>系统文件、保存过的记录</td>
+<td>正常写入并落盘的文件可保留</td>
+</tr>
+<tr>
+<td>DDR4 运行内存</td>
+<td>正在运行的程序、待处理的数据</td>
+<td>内容丢失</td>
+</tr>
+<tr>
+<td>Cache 高速缓存</td>
+<td>CPU 附近的常用数据副本</td>
+<td>内容丢失</td>
+</tr>
+</tbody>
+</table></div>
+<p>V3 规格书列出 2、4、8 GB 内存版本。系统能用的容量还受固件和保留内存影响。缓存常分为 L1、L2 等层级，数字表示层次。具体容量和共享关系应查对应芯片资料。</p>
+<h3 id="c2-3"><i>2.3</i>采一批数据，谁搬、谁通知</h3>
+<ol>
+<li><strong>外设控制器</strong>先接收数据。它是芯片里专门负责某项输入输出工作的电路。</li>
+<li><strong>DMA（直接内存访问）</strong>能按软件预设的地址和长度把一批数据搬进内存，省去 CPU 逐个复制的工作。</li>
+<li><strong>中断</strong>是一种事件通知。传输完成后，设备可以通过中断控制器通知目标核心。Arm 系统中常见的中断控制器简称 GIC。</li>
+<li>CPU 确认数据可读，再处理这一批样本。硬件若不支持 DMA，也可由程序主动查询设备状态并读取。</li>
+</ol>
+<p>不同核心和 DMA 可能同时访问内存。板内传输数据的通道叫片上互联。即使把控制和界面放到不同核心，二者也可能争用互联或内存带宽。</p><details><summary>想一想　既然有 DMA，为什么仍需要 CPU？</summary><p>CPU 负责安排搬运任务、处理完成通知、决定怎样使用数据。DMA 只完成配置好的传输。</p></details><p class="note">依据　硬件规格书 4 页　<a href="#refs">查来源 ↗</a></p><footer><a href="#c1">← 上一章</a><a href="#c3">下一章　→</a></footer></article><article id="c3"><div class="eyebrow">第 03 章　 /　 认识计算机　 /　 开机与板上资源</div><h1>从上电到桌面，发生了什么？</h1><p>显示器黑屏时，直接重装系统往往找不到原因。更有效的提问是<strong>板子已经运行到哪一步了</strong>。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="42" width="138.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="99.0" y="81.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">硬件准备</text><text x="99.0" y="103.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">电源与复位</text><rect x="204.0" y="42" width="138.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="273.0" y="81.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">引导程序</text><text x="273.0" y="103.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">加载内核</text><defs><marker id="p3-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M168.0 81h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p3-7)"/><rect x="378.0" y="42" width="138.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="447.0" y="81.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">Linux 内核</text><text x="447.0" y="103.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">识别设备</text><defs><marker id="p3-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M342.0 81h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p3-12)"/><rect x="552.0" y="42" width="138.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="621.0" y="81.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">用户程序</text><text x="621.0" y="103.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">服务与界面</text><defs><marker id="p3-17" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M516.0 81h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p3-17)"/><defs><marker id="p3-19" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M99 124v40" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p3-19)"/><text x="99" y="199" text-anchor="middle" fill="#193850" font-size="18" font-weight="500">供电状态</text><defs><marker id="p3-22" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M273 124v40" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p3-22)"/><text x="273" y="199" text-anchor="middle" fill="#193850" font-size="18" font-weight="500">引导日志</text><defs><marker id="p3-25" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M447 124v40" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p3-25)"/><text x="447" y="199" text-anchor="middle" fill="#193850" font-size="18" font-weight="500">内核日志</text><defs><marker id="p3-28" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M621 124v40" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p3-28)"/><text x="621" y="199" text-anchor="middle" fill="#193850" font-size="18" font-weight="500">登录提示</text><text x="360" y="243" text-anchor="middle" fill="#08766c" font-size="16" font-weight="500">越靠后的证据，能确认的启动阶段越多。</text></svg><figcaption><strong>图 03　启动顺序与故障位置</strong>　从左往右找最后一个确认成功的环节。下排给出每一步可观察的证据。</figcaption></figure><h3 id="c3-1"><i>3.1</i>硬件先具备工作条件</h3>
+<p>板上的电源电路给不同器件提供所需电压。时钟给数字电路提供节拍。复位让芯片从已知状态开始工作。电源灯亮只说明相应电路得电，不能证明操作系统已启动。</p>
+<h3 id="c3-2"><i>3.2</i>固件找到系统，系统再启动程序</h3>
+<p><strong>固件</strong>是开机早期运行的软件。以规格书描述的 SD 启动方式为例，引导程序 U-Boot 可以从卡中加载 Linux 内核和硬件描述。内核初始化设备，找到放置系统文件的根文件系统，随后启动服务和桌面。没有桌面的系统也可以正常运行。</p>
+<p><strong>镜像</strong>是预先打包的系统内容。写镜像会覆盖目标介质上的数据。准备实体板时应核对版本、启动方式和目标存储设备。规格书把 microSD 与 eMMC 列为非共存选项，并说明默认不贴装启动用的 Flash 芯片。焊盘存在不代表已装芯片。</p>
+<h3 id="c3-3"><i>3.3</i>对照板上丝印认接口</h3>
+<p>丝印是印在板上的定位文字。比如 J10 指一整个连接器，脚号才表示其中的某个触点。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>先找哪里</th>
+<th>还要确认什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看显示画面</td>
+<td>J10，HDMI</td>
+<td>显示器输入源和系统输出</td>
+</tr>
+<tr>
+<td>接键盘、相机</td>
+<td>J4、J7，USB</td>
+<td>V3 的四个主机口支持 USB 3.0，外设实际速度另查</td>
+</tr>
+<tr>
+<td>查系统卡</td>
+<td>J19，microSD</td>
+<td>启动选择与卡内镜像</td>
+</tr>
+<tr>
+<td>安装扩展模块</td>
+<td>J3，miniPCIe</td>
+<td>模块接口、驱动及系统配置是否匹配</td>
+</tr>
+<tr>
+<td>看早期启动日志</td>
+<td>J2，调试串口</td>
+<td>版本、信号定义、转接器与终端参数</td>
+</tr>
+</tbody>
+</table></div>
+<p>规格书第 21 页专门比较了板卡版本。例如 J2 第 1 脚在 V2.1/V2.2 标为 1.8 V，在 V3.0 标为地。<strong>查接头时同时写下版本、连接器号和脚号。</strong></p>
+<h3 id="c3-4"><i>3.4</i>已经能进入 Linux，怎样核对</h3>
+<p>在板上的终端逐行输入以下只读命令。终端是一个可以输入文字命令并看到执行结果的窗口。</p>
+<pre><code class="language-sh">uname -m
+lscpu
+free -m
+lsblk
+</code></pre>
+<p>依次看运行架构、系统可见核心、可用内存信息和存储设备。最后一项中挂载点为 / 的分区对应根文件系统，不能由此断定最初的启动代码也在那里。</p><details><summary>想一想　能从串口读到 Linux 登录提示，显示器却黑屏，下一步查什么？</summary><p>至少系统已经运行到登录阶段。可先查显示器输入源、线缆、显示输出和桌面服务，暂时保留当前能启动的介质。</p></details><p class="note">依据　硬件规格书 4、10–15、18、21 页　<a href="#refs">查来源 ↗</a></p><footer><a href="#c2">← 上一章</a><a href="#c4">下一章　→</a></footer></article><article id="c4"><div class="eyebrow">第 04 章　 /　 从计算到运动　 /　 运动控制与反馈</div><h1>滑台怎么知道自己走了多远？</h1><p>滑台是一块沿导轨移动的平台。要求它停在距原点 100 毫米的位置，至少需要三件事：<strong>规定位置从哪里算、让它移动、测量它移动了多少。</strong></p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="30" width="138.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="99.0" y="69.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">目标位置</text><text x="99.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">100 mm</text><rect x="204.0" y="30" width="138.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="273.0" y="69.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">控制程序</text><text x="273.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">比较与修正</text><defs><marker id="p4-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M168.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-7)"/><rect x="378.0" y="30" width="138.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="447.0" y="69.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">驱动器</text><text x="447.0" y="91.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">调节电流</text><defs><marker id="p4-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M342.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-12)"/><rect x="552.0" y="30" width="138.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="621.0" y="69.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">滑台</text><text x="621.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">实际运动</text><defs><marker id="p4-17" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M516.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-17)"/><rect x="374" y="160" width="180" height="80" rx="9" fill="#fff0df" stroke="#efd1ac"/><text x="464.0" y="200.0" text-anchor="middle" fill="#af591d" font-size="19" font-weight="600">编码器</text><text x="464.0" y="222.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">估算位置</text><defs><marker id="p4-22" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M621 108V200H557" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-22)"/><defs><marker id="p4-24" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M374 200H273V111" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-24)"/><text x="147" y="192" text-anchor="middle" fill="#af591d" font-size="18" font-weight="500">反馈位置 80 mm</text><text x="147" y="218" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">误差 +20 mm</text></svg><figcaption><strong>图 04　位置闭环</strong>　顺着箭头走一圈。目标由人给出，反馈来自测量，只有后者能说明实际运动。</figcaption></figure><h3 id="c4-1"><i>4.1</i>从计数得到位置</h3>
+<p>假设丝杠转一圈，滑台移动 5 毫米。安装在这根轴上的编码器经过计数处理后，每圈对应 1000 个有效计数。于是每个计数对应 5 ÷ 1000 = 0.005 毫米。</p>
+<p>从已知原点开始，累计 16000 个正向计数，估算位置为 80 毫米。目标是 100 毫米，误差就是 <strong>100 − 80 = 20 毫米</strong>。误差为正代表还没到，误差为负代表已经越过目标，前提是正方向和原点已统一。</p>
+<p>若编码器装在电机轴上，联轴器打滑或机械间隙会使轴上读数与滑台真实位置不同。想直接知道滑台位置，可以考虑直接测量直线位移的传感器。</p>
+<h3 id="c4-2"><i>4.2</i>闭环怎样修正</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本轮位置</th>
+<th>误差</th>
+<th>假设每轮消除一半误差，下一位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80 mm</td>
+<td>+20 mm</td>
+<td>90 mm</td>
+</tr>
+<tr>
+<td>90 mm</td>
+<td>+10 mm</td>
+<td>95 mm</td>
+</tr>
+<tr>
+<td>95 mm</td>
+<td>+5 mm</td>
+<td>97.5 mm</td>
+</tr>
+<tr>
+<td>102 mm</td>
+<td>−2 mm</td>
+<td>101 mm，向回修正</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一行是另一个越过目标的例子。这里每轮都根据读数重新决定动作，所以是位置闭环。如果只按预定数量发送脉冲，不用位置反馈修正，那么这一层是开环，即使驱动器内部另有电流闭环。</p>
+<h3 id="c4-3"><i>4.3</i>轨迹和控制器有什么区别</h3>
+<p><strong>轨迹规划</strong>先规定中间目标，让滑台逐渐加速，接近终点再减速。<strong>插补</strong>按控制周期算出当前这一刻应当走到的位置。<strong>反馈控制</strong>再根据实际位置与本轮目标的差值作修正。</p>
+<p>常见的 PID 控制器有三项。比例项 P 看当前误差，积分项 I 看误差长期积累，微分项 D 看变化趋势。上面的一半误差模型只用来理解比例作用，没考虑惯性、速度上限和时间延迟，不能把示例数值直接当成真实电机参数。</p><details><summary>想一想　位置读数第一次出现 100 mm，就能确认停稳了吗？</summary><p>可能只是高速经过目标。可同时检查误差范围、速度和保持时间。允许范围与持续时间由具体任务规定。</p></details><p class="note">依据　项目示例，全部数值为教学假设　<a href="#refs">查来源 ↗</a></p><footer><a href="#c3">← 上一章</a><a href="#c5">下一章　→</a></footer></article><article id="c5"><div class="eyebrow">第 05 章　 /　 从计算到运动　 /　 接口与扩展电路</div><h1>一条指令怎样变成运动？</h1><p>开发板能算出该怎么动。<strong>电机驱动器</strong>接收指令，并从合适的电源获取能量来调节电机电流。这里有两个容易混淆的词：软件驱动程序负责让系统使用硬件，电机驱动器是一件外部功率设备。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="30" width="196.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="128.0" y="69.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">开发板</text><text x="128.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">发送指令</text><rect x="262.0" y="30" width="196.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="360.0" y="69.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">电机驱动器</text><text x="360.0" y="91.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">调节电流</text><defs><marker id="p5-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M226.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p5-7)"/><rect x="494.0" y="30" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="592.0" y="69.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">电机</text><text x="592.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">带动负载</text><defs><marker id="p5-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M458.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p5-12)"/><rect x="262" y="164" width="196" height="76" rx="9" fill="#fff0df" stroke="#efd1ac"/><text x="360.0" y="202.0" text-anchor="middle" fill="#af591d" font-size="19" font-weight="600">驱动电源</text><text x="360.0" y="224.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">提供能量</text><defs><marker id="p5-17" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M360 164V111" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p5-17)"/><defs><marker id="p5-19" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M592 108V136H128V111" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p5-19)"/><text x="133" y="175" text-anchor="middle" fill="#08766c" font-size="17" font-weight="500">编码器反馈</text></svg><figcaption><strong>图 05　信号和能量的不同路径</strong>　上排传递动作要求，下方提供能量和测量反馈。这是功能示意图，不能当接线图。</figcaption></figure><h3 id="c5-1"><i>5.1</i>先看接收端到底关心什么</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>需要表达的量</th>
+<th>常见信号</th>
+<th>接收端怎么理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否触发限位</td>
+<td>GPIO，通用数字输入输出</td>
+<td>读取高或低两种状态</td>
+</tr>
+<tr>
+<td>步进运动要求</td>
+<td>PUL / DIR，脉冲与方向</td>
+<td>计有效边沿，依据方向信号确定正反</td>
+</tr>
+<tr>
+<td>一个周期内有效多久</td>
+<td>PWM，脉宽调制</td>
+<td>读取有效时间占比，也叫占空比</td>
+</tr>
+<tr>
+<td>转轴位置和方向</td>
+<td>增量编码器 A、B 相</td>
+<td>计数求位移，比较两路先后判方向</td>
+</tr>
+</tbody>
+</table></div>
+<p>以 1 kHz 方波为例，每秒重复 1000 次，周期 1 毫秒。占空比从 25% 调到 50%，高电平时间从 0.25 变为 0.5 毫秒。频率没变，按上升沿计步的设备每秒仍只看到 1000 次上升沿。实际采用哪一种控制方式，查驱动器的输入说明。</p>
+<h3 id="c5-2"><i>5.2</i>需要传一串数据时</h3>
+<ul>
+<li><strong>UART</strong> 用发送线和接收线传字节。最常见的用途是打印调试日志。双方事先约定传输速度和帧格式。</li>
+<li><strong>I²C</strong> 用时钟线和数据线连接多个带地址的器件。先核对器件地址、总线电平和上拉条件。</li>
+<li><strong>SPI</strong> 由主控提供时钟，通常用独立片选信号指定通信对象。常见于外部采样芯片。</li>
+<li><strong>CAN / CAN FD</strong> 按帧传输消息。控制器处理帧，收发器把逻辑信号转换成总线上的差分信号。CAN FD 增加了数据长度和速率选择，是否支持还要查整个链路。</li>
+<li><strong>RS-485</strong> 主要规定电气传输方式。两端即使都支持它，仍要约定消息格式、地址和收发时机。</li>
+</ul>
+<h3 id="c5-3"><i>5.3</i>加一块扩展板要解决什么</h3>
+<p>传感器如果输出连续电压，需要模数转换器 ADC 把它变成数字。输入有噪声时，先判断该信号是慢速开关还是高速脉冲。能消除开关抖动的滤波器也可能把有效的编码器脉冲滤掉。</p>
+<p>画印制电路板（PCB）时，把电机的大电流回路和敏感测量信号分开规划，核对电压范围、参考地或隔离边界、保护器件及信号返回路径。板上逻辑脚不能给电机供电。首次验证应保持功率执行部分断开，按实验室规范检查独立保护和急停。</p><details><summary>想一想　接口标成 CAN0_TX、CAN0_RX，能据此当作 CAN_H、CAN_L 使用吗？</summary><p>不能。前一对名称描述发送和接收方向，后一对是差分总线。要先查原理图确认收发器在哪里。</p></details><p class="note">依据　硬件规格书 16–17 页　<a href="#refs">查来源 ↗</a></p><footer><a href="#c4">← 上一章</a><a href="#c6">下一章　→</a></footer></article><article id="c6"><div class="eyebrow">第 06 章　 /　 从计算到运动　 /　 设备树与引脚</div><h1>程序发了数据，为什么排针没信号？</h1><p>看到“第 8 脚是发送端”，还缺一个关键条件：哪个连接器？在 V3 规格书中，J1 的 8、10 脚是 UART_TXD、UART_RXD，J2 的 8、10 脚则标为 DEBUG_UART1_TXD、DEBUG_UART1_RXD。要找启动调试串口，先查 <strong>J2</strong>。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="26" y="18" width="324" height="52" rx="9" fill="#193850" stroke="#193850"/><text x="188.0" y="50.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">J1　多功能接口</text><rect x="26" y="80" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="63" y="111" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">8</text><text x="218" y="111" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">UART_TXD</text><rect x="26" y="137" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="63" y="168" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">10</text><text x="218" y="168" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">UART_RXD</text><rect x="26" y="194" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="63" y="225" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">12</text><text x="218" y="225" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">I2S_BCLK_3V3</text><rect x="370" y="18" width="324" height="52" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="532.0" y="50.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">J2　调试接口所在位置</text><rect x="370" y="80" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="407" y="111" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">8</text><text x="562" y="111" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">DEBUG_UART1_TXD</text><rect x="370" y="137" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="407" y="168" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">10</text><text x="562" y="168" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">DEBUG_UART1_RXD</text><rect x="370" y="194" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="407" y="225" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">12</text><text x="562" y="225" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">GND</text></svg><figcaption><strong>图 06　J1 与 J2 的同号脚对照</strong>　这是规格书中的信号名称对照，左右两列是不同连接器，不表示实体排列或电气连接。</figcaption></figure><h3 id="c6-1"><i>6.1</i>一根针脚有几种名字</h3>
+<p><strong>物理脚号</strong>告诉你在板上找哪个触点。<strong>信号名</strong>表示设计打算在这里传什么。<strong>操作系统设备名</strong>是应用访问驱动的入口。比如 J1 的 7 脚标为 GPIO2_10，这个 7 不能直接当作软件中的 GPIO 编号。</p>
+<p>一个芯片引脚常有多个候选功能。<strong>引脚复用</strong>就是从中选出当前功能。原文提到的 MIO 可以在支持的模式间选择，比如将同一组信号用于串口或 I²C。哪些组合可用要核对对应芯片和板卡。Linux 用 pinctrl 子系统管理引脚配置。</p>
+<h3 id="c6-2"><i>6.2</i>设备树给了系统什么信息</h3>
+<p>Linux 需要知道控制器在哪里、使用哪个中断、应该选择哪组引脚。设备树用有层次的节点描述这些信息。驱动程序读取相关配置，再真正操作硬件。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>看到的文件或字段</th>
+<th>读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DTS 和 DTSI</td>
+<td>前者是设备树源文件，后者常保存多块板共享的内容</td>
+</tr>
+<tr>
+<td>DTB</td>
+<td>编译后的二进制设备树，须确认实际启动加载的是哪份</td>
+</tr>
+<tr>
+<td>compatible</td>
+<td>描述设备的兼容类型，供系统匹配驱动</td>
+</tr>
+<tr>
+<td>reg、interrupts</td>
+<td>描述寄存器地址范围、中断等资源，具体解释依赖父节点</td>
+</tr>
+<tr>
+<td>status、pinctrl-0</td>
+<td>前者描述启用状态，后者引用一个引脚配置状态</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c6-3"><i>6.3</i>找到没有信号的那一层</h3>
+<ol>
+<li>确认应用确实写入了预期的设备，记录返回值。写入成功只说明系统接受了这次请求。</li>
+<li>查当前生效的设备树和驱动绑定。板上若安装了 dtc，可用下方命令只读查看开头部分。</li>
+<li>对照当前引脚复用状态、板卡版本和连接器号。系统镜像提供的 ft-config 选项可能有差异，先看当前状态。</li>
+<li>在受控的空载条件下核对实际波形。若引脚有信号但对方读不到，再检查电平和通信参数。</li>
+</ol>
+<pre><code class="language-sh">dtc -I fs -O dts /sys/firmware/devicetree/base | head -n 30
+</code></pre>
+<p>这条命令不修改设备树。没有 dtc 或上述路径时，先记录镜像和系统版本。只读前 30 行也无法证明某个外设已经启用。</p><details><summary>想一想　修改了电脑上的 DTS 文件，开发板功能就会变化吗？</summary><p>不会。要跟踪从编译生成 DTB、启动加载，到驱动实际使用配置的整个过程。</p></details><p class="note">依据　硬件规格书 16–18 页；Linux 设备树文档　<a href="#refs">查来源 ↗</a></p><footer><a href="#c5">← 上一章</a><a href="#c7">下一章　→</a></footer></article><article id="c7"><div class="eyebrow">第 07 章　 /　 一芯双域　 /　 一芯双域与隔离</div><h1>为什么要让两套软件同时运行？</h1><p>在屏幕上每秒显示 10 次位置，同时每秒修正 1000 次运动。两次显示之间，控制程序已经运行了 100 轮。若它每次都等界面刷新，计算再快也跟不上。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="25" y="20" width="320" height="92" rx="9" fill="#193850" stroke="#193850"/><text x="185.0" y="66.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">管理域  /  Linux</text><text x="185.0" y="88.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">界面、网络、文件</text><rect x="375" y="20" width="320" height="92" rx="9" fill="#193850" stroke="#193850"/><text x="535.0" y="66.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">实时域  /  RTOS 或裸机</text><text x="535.0" y="88.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">定时采样、计算与输出</text><rect x="25" y="145" width="670" height="48" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="360.0" y="175.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">约定共享的内存区域　·　目标与反馈</text><defs><marker id="p7-9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M156 112v30" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p7-9)"/><defs><marker id="p7-11" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M206 145v-30" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p7-11)"/><defs><marker id="p7-13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M505 112v30" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p7-13)"/><defs><marker id="p7-15" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M555 145v-30" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p7-15)"/><text x="360" y="236" text-anchor="middle" fill="#af591d" font-size="17" font-weight="500">仍可能竞争同一条内存通道或片上互联</text></svg><figcaption><strong>图 07　一颗芯片内的两类任务</strong>　两个域都有自己的工作资源。绿色中间带表示双方约定共享的区域，底部提醒仍会竞争的资源。</figcaption></figure><h3 id="c7-1"><i>7.1</i>域是怎样划出来的</h3>
+<p>把一组核心、内存和设备分给一套软件，明确它能使用哪些资源，这里把这样的运行环境称为一个<strong>域</strong>。一芯双域指两套环境在同一颗芯片上各自运行。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>比较项</th>
+<th>管理域</th>
+<th>实时域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要任务</td>
+<td>人机界面、网络、保存记录</td>
+<td>定时采样、控制计算、异常处理</td>
+</tr>
+<tr>
+<td>典型软件</td>
+<td>运行 Linux 的系统</td>
+<td>RT-Thread、FreeRTOS 等实时操作系统，或裸机程序</td>
+</tr>
+<tr>
+<td>时间要求</td>
+<td>保持交互流畅、记录完整</td>
+<td>每轮任务在规定时间前完成</td>
+</tr>
+<tr>
+<td>可以独占的资源示例</td>
+<td>显示、文件存储、调试串口</td>
+<td>一组定时器、计数输入、控制输出</td>
+</tr>
+</tbody>
+</table></div>
+<p>裸机程序直接安排硬件和任务。实时操作系统（RTOS）提供调度、定时和任务同步功能。实时强调<strong>有时间限制且可以验证是否满足</strong>。硬件型号或系统名称本身都不能保证每轮按时完成。</p>
+<h3 id="c7-2"><i>7.2</i>三个常被放在一起的词</h3>
+<p><strong>AMP</strong> 是非对称多处理的缩写。它描述不同核心运行不同软件的组织方式。<strong>Jailhouse</strong> 是一种分区管理工具，利用硬件机制把资源划给不同分区。<strong>OpenAMP</strong> 提供用于处理器间协作和通信的软件组件。下一章专讲消息传递。</p>
+<p>在独立启动各核心的 AMP 方案中，团队须明确由谁加载实时固件、谁初始化硬件，以及访问限制由什么保证。采用 Jailhouse 时，Linux 先运行，再按平台配置划出其他分区。是否有适配的固件、内核和示例，决定某条路线能否在具体板上落地。</p>
+<h3 id="c7-3"><i>7.3</i>以一只定时器为例，什么叫交接完整</h3>
+<p>要交出去的不仅是名字。定时器靠<strong>寄存器</strong>接受设置，靠中断通知核心，靠时钟运行。若 Linux 在设备树里将它标成 disabled，通常能阻止相应驱动启用，但不会自动设置实时域的访问权限和中断路由。</p>
+<p>寄存器映射到内存地址的方式叫 MMIO。假设权限按 4 KB 的页划分，而两个控制器的寄存器都在同一页，映射整页可能同时开放两者。应先检查实际页粒度与地址分布，再决定能否分别划给两个域。</p><details><summary>想一想　两个域都想输出调试日志，只有一条调试串口怎么办？</summary><p>可让管理域独占串口。实时域先把日志写进有上限的缓冲区，管理域再取走输出，避免实时循环等待慢速打印。</p></details><p class="note">依据　项目架构示例；Jailhouse 项目说明　<a href="#refs">查来源 ↗</a></p><footer><a href="#c6">← 上一章</a><a href="#c8">下一章　→</a></footer></article><article id="c8"><div class="eyebrow">第 08 章　 /　 一芯双域　 /　 共享内存与消息</div><h1>两个系统怎样说清同一件事？</h1><p>假设管理域发了一个数 100。它代表 100 毫米、100 微米，还是第 100 条命令？<strong>只有两边约定字段的含义，收到的字节才有业务意义。</strong></p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="24" y="10" width="166" height="46" rx="9" fill="#193850" stroke="#193850"/><text x="107.0" y="39.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">管理域</text><defs><marker id="p8-3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M107 56V257" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="none"/><rect x="530" y="10" width="166" height="46" rx="9" fill="#193850" stroke="#193850"/><text x="613.0" y="39.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">实时域</text><defs><marker id="p8-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M613 56V257" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="none"/><defs><marker id="p8-9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M107 100H610" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p8-9)"/><text x="360" y="90" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">① 任务 7　目标 100 mm</text><defs><marker id="p8-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M613 149H110" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p8-12)"/><text x="360" y="139" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">② 已接受　ACK</text><defs><marker id="p8-15" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M613 198H110" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p8-15)"/><text x="360" y="188" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">③ 运动中　位置 80 mm</text><defs><marker id="p8-18" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M613 247H110" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p8-18)"/><text x="360" y="237" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">④ 已满足到达条件　DONE</text></svg><figcaption><strong>图 08　一条任务的消息时序</strong>　时间向下。箭头从发送方指向接收方。第三条消息到来时，任务仍在执行。</figcaption></figure><h3 id="c8-1"><i>8.1</i>消息怎样穿过两个域</h3>
+<ol>
+<li><strong>共享内存</strong>是两个域都能访问的一块存储区域。双方约定哪部分存消息、哪部分记录缓冲区状态，防止同时覆盖同一条数据。</li>
+<li><strong>通知</strong>让接收方知道有新内容。常见方式是核间中断，部分实现也可以主动轮询。</li>
+<li><strong>RPMsg</strong> 提供跨处理器消息通道。可以把端点理解为收发消息的软件地址。OpenAMP 提供相关实现。设备启动、通道建立与业务消息的定义是不同工作。</li>
+</ol>
+<p>Linux 设备树里的 reserved-memory 能描述预留区域，no-map 限制操作系统建立常规映射。仅写入这两个名字不会自动建立通道。双方仍需正确映射、配置缓存属性并遵守读写顺序，具体交给匹配平台的通信库处理。</p>
+<h3 id="c8-2"><i>8.2</i>读懂一份最小消息约定</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>示例值</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>seq</td>
+<td>7</td>
+<td>把命令、确认和后续位置对应起来</td>
+</tr>
+<tr>
+<td>target_um</td>
+<td>100000</td>
+<td>目标用微米，1000 微米等于 1 毫米</td>
+</tr>
+<tr>
+<td>actual_um</td>
+<td>80000</td>
+<td>当前估算位置为 80 毫米</td>
+</tr>
+<tr>
+<td>state</td>
+<td>ACCEPTED / MOVING / DONE</td>
+<td>区分已接收、运动中、已到达</td>
+</tr>
+</tbody>
+</table></div>
+<p>若界面已切换到任务 8，此时才收到任务 7 的完成消息，按编号把它归到历史记录。收到同一条命令两次时，需要事先约定是否重发上次确认，避免重复执行相对移动。</p>
+<h3 id="c8-3"><i>8.3</i>怎样验证通信可靠</h3>
+<p>先做回显测试，让另一端原样返回编号与数据。再加入重复、乱序和缺失的模拟消息，检查状态是否符合约定。最后测试心跳中断。心跳是双方定期交换的存活信号，超时后的处理由设备风险和保护设计决定。</p>
+<p>实际实现还应约定数字长度、字节顺序、有效范围和协议版本。不要直接假定两个编译器对同一个程序结构的内存布局完全相同。</p><details><summary>想一想　能收到 ACK 确认，为什么还要读反馈？</summary><p>确认只回答命令有没有被接受。位置与状态才能说明任务走到了哪一步。</p></details><p class="note">依据　OpenAMP 与 Linux RPMsg 文档；消息字段为自拟　<a href="#refs">查来源 ↗</a></p><footer><a href="#c7">← 上一章</a><a href="#c9">下一章　→</a></footer></article><article id="c9"><div class="eyebrow">第 09 章　 /　 测量与验证　 /　 时序与性能测量</div><h1>每秒执行一千次，就算准时吗？</h1><p>目标周期设为 1 毫秒，也就是 1000 微秒。若某一轮慢 10 微秒，下一轮又快 10 微秒，平均数会把这两次偏差抵消。<strong>判断实时性要保留每轮的时刻。</strong></p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><text x="360" y="37" text-anchor="middle" fill="#566d7a" font-size="17" font-weight="500">启动时刻（微秒）</text><defs><marker id="p9-2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M48 103H690" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p9-2)"/><defs><marker id="p9-4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M60 88v28" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="none"/><text x="60" y="78" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">0</text><defs><marker id="p9-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M260 88v28" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="none"/><text x="260" y="78" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">1000</text><defs><marker id="p9-10" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M462 88v28" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="none"/><text x="462" y="78" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">2010</text><defs><marker id="p9-13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M660 88v28" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="none"/><text x="660" y="78" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">3000</text><rect x="65" y="131" width="190.0" height="86" rx="9" fill="white" stroke="#cad7dc"/><text x="160.0" y="174.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">1000 μs</text><text x="160.0" y="196.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">周期偏差  0</text><rect x="265" y="131" width="192.0" height="86" rx="9" fill="#fff0df" stroke="#efd1ac"/><text x="361.0" y="174.0" text-anchor="middle" fill="#af591d" font-size="19" font-weight="600">1010 μs</text><text x="361.0" y="196.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">周期偏差  +10</text><rect x="467" y="131" width="188.0" height="86" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="561.0" y="174.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">990 μs</text><text x="561.0" y="196.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">周期偏差  −10</text><text x="360" y="248" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">目标周期 1000 微秒　·　四次启动形成三个间隔</text></svg><figcaption><strong>图 09　同一组数据里的三段间隔</strong>　黑色刻线是启动事件。三段间隔的平均值正确，中间一次仍然晚了 10 微秒。</figcaption></figure><h3 id="c9-1"><i>9.1</i>先给每个事件起名字</h3>
+<p>记第 i 轮启动时刻为 Sᵢ，结束时刻为 Fᵢ。把相邻两次启动相减，得到实际周期。把同一轮的结束减去启动，得到执行耗时。这里的耗时包括两次记录之间可能发生的等待。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>启动时刻（微秒）</th>
+<th>与前次启动的间隔</th>
+<th>间隔减目标周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>尚无前一次</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>1000</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>1010</td>
+<td>+10</td>
+</tr>
+<tr>
+<td>3000</td>
+<td>990</td>
+<td>−10</td>
+</tr>
+</tbody>
+</table></div>
+<p>平均间隔为 1000 微秒。<strong>最大绝对周期偏差</strong>取偏差绝对值中的最大数，为 10 微秒。<strong>峰峰值抖动</strong>用最大偏差减最小偏差，得到 10 − (−10) = 20 微秒。若要描述总体大小，可将偏差平方后求平均再开方，得到均方根偏差约 8.16 微秒。</p>
+<h3 id="c9-2"><i>9.2</i>周期偏差、启动迟到和超时</h3>
+<p>第 4 次计划在 3000 微秒启动，实际也在 3000 微秒启动，所以这次启动没有迟到。但它与前一次只隔了 990 微秒，周期偏差仍是 −10 微秒。</p>
+<p>再假设第 3 次任务计划在 2000 微秒开始，到 2800 微秒必须完成。它实际在 2010 启动、2810 完成。耗时 800 微秒，却比截止时间晚 10 微秒。必须写明截止时间相对哪个事件计算。</p>
+<h3 id="c9-3"><i>9.3</i>怎样做一次能复查的测试</h3>
+<p>用同一仪器记录输入变化与对应输出变化，两者相减得到所选测点间的时延。若测量的是请求发出到回复返回，报告为往返时间。不同域的时钟未经同步，时间戳不能直接相减。</p>
+<p>比较空闲与界面持续刷新两种工况。固定软件版本、采样轮数、周期和测点；在循环内只记录必要数据，结束后再输出。报告有效样本数、最坏一次、超时次数和测量方法。有限次测试的最大值不能代表所有未来情形。</p><details><summary>想一想　四次启动为什么只能得到三个周期间隔？</summary><p>每个间隔要用相邻两个时刻相减。第一条只有起点，所以 N 个启动时刻只能形成 N−1 个相邻间隔。</p></details><p class="note">依据　教学样本，非实板测评　<a href="#refs">查来源 ↗</a></p><footer><a href="#c8">← 上一章</a><a href="#c10">下一章　→</a></footer></article><article id="c10"><div class="eyebrow">第 10 章　 /　 测量与验证　 /　 项目实施与排查</div><h1>怎样把知识变成可检查的项目？</h1><p>建议先做一个不接电机的演示。管理域发送目标，实时域返回模拟位置，界面显示两条曲线。此时就可以验证单位、状态、时序和异常处理，把软件错误和机械问题分开。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="27" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="128.0" y="66.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">模拟位置</text><text x="128.0" y="88.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">核对换算</text><rect x="262.0" y="27" width="196.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="360.0" y="66.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">分配资源</text><text x="360.0" y="88.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">确认归属</text><defs><marker id="p10-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M226.0 66h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-7)"/><rect x="494.0" y="27" width="196.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="592.0" y="66.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">传递消息</text><text x="592.0" y="88.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">检查编号</text><defs><marker id="p10-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M458.0 66h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-12)"/><rect x="30.0" y="165" width="196.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="128.0" y="204.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">实物验证</text><text x="128.0" y="226.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">检查反馈</text><rect x="262.0" y="165" width="196.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="360.0" y="204.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">空载检查</text><text x="360.0" y="226.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">观察波形</text><defs><marker id="p10-20" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M262 204h-33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-20)"/><rect x="494.0" y="165" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="592.0" y="204.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">定时运行</text><text x="592.0" y="226.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">记录时刻</text><defs><marker id="p10-25" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M494 204h-33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-25)"/><defs><marker id="p10-27" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M592 105V162" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-27)"/></svg><figcaption><strong>图 10　从模拟到实物的验证顺序</strong>　箭头表示下一项依赖上一项的结果。某一步出错时，保留已通过的记录，只查新加入的部分。</figcaption></figure><h3 id="c10-1"><i>10.1</i>第一步，列出资源归属</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>示例分配</th>
+<th>要留下的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU 与内存</td>
+<td>两域各有专用部分</td>
+<td>在线核心、分区配置、内存范围</td>
+</tr>
+<tr>
+<td>通信缓冲区</td>
+<td>双方按协议共享</td>
+<td>地址范围、回显记录、连续编号</td>
+</tr>
+<tr>
+<td>调试串口</td>
+<td>管理域输出</td>
+<td>单独运行与双域运行的日志</td>
+</tr>
+<tr>
+<td>定时器与输入输出</td>
+<td>实时域负责</td>
+<td>中断计数、引脚归属、空载波形</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表是设计起点。不能把示例归属直接写进实板配置。先确认具体板型、系统镜像、固件版本和已提供的开发包。开发包里与某块板直接相关的启动和驱动支持常简称 BSP。</p>
+<h3 id="c10-2"><i>10.2</i>第二步，用现象决定先查哪一层</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>观察到的现象</th>
+<th>优先核对</th>
+<th>回读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能登录却没有画面</td>
+<td>显示链路和桌面服务</td>
+<td>第 3 章</td>
+</tr>
+<tr>
+<td>读数恰好差 1000 倍</td>
+<td>毫米和微米换算</td>
+<td>第 4、8 章</td>
+</tr>
+<tr>
+<td>程序发送成功，引脚没波形</td>
+<td>设备实例、复用和连接器</td>
+<td>第 5、6 章</td>
+</tr>
+<tr>
+<td>单独运行正常，双域运行异常</td>
+<td>串口、定时器、中断和内存归属</td>
+<td>第 7 章</td>
+</tr>
+<tr>
+<td>有回复却总显示上一次任务</td>
+<td>消息编号、状态更新和缓存可见性</td>
+<td>第 8 章</td>
+</tr>
+<tr>
+<td>平均周期正常，偶尔明显停顿</td>
+<td>最坏样本附近的打印、等待和资源竞争</td>
+<td>第 9 章</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c10-3"><i>10.3</i>第三步，准备一份能复现的记录</h3>
+<p>在项目的 02_硬件与仿真 目录里放连接器对照、资源分配和测量波形。在 03_软件与算法 目录里放软件版本、消息定义和原始日志。把最终图表与解释整理进 04_初赛作品。</p>
+<p>每一次实验都写清楚：目标、环境、操作、预期结果、实际结果、异常和结论。没有实板的阶段，把演示标成模拟。真实运动要在实验室指导下先完成限位、独立急停和保护验证。</p>
+<h3 id="c10-4"><i>10.4</i>最后，用一段话讲完整个系统</h3>
+<p>界面给出目标位置，实时域根据反馈计算动作，驱动器带动滑台。两个域通过带编号的消息交换目标和状态。编码器用来估算位置，时间戳用来检验是否准时。两组证据放在一起，才能说明系统既按目标工作，也满足约定的时间要求。</p><details><summary>想一想　只有一段滑台运动视频，可以证明周期抖动足够小吗？</summary><p>视频能展示动作。要回答周期抖动，还要给出测点、原始时刻、统计口径与结果。</p></details><p class="note">依据　项目工作建议，非竞赛评分标准　<a href="#refs">查来源 ↗</a></p><footer><a href="#c9">← 上一章</a><a href="#refs">资料来源　→</a></footer></article><div id="tree"><h1>知识树</h1><p>沿四个主题由上往下读。点开任意分支，查看对应的小节。</p><section><h2>认识计算机</h2><div><a class="root" href="#c1">01　从一块板到一套系统</a><p>先认清开发板、芯片、核心和程序分别在哪一层。</p><a href="#c1-1">开发板、芯片和核心</a><a href="#c1-2">软件放在哪一层</a><a href="#c1-3">用一个动作串起来</a></div><div><a class="root" href="#c2">02　核心与数据流</a><p>把文件、内存、缓存分开，再看 CPU、中断和 DMA 怎样协作。</p><a href="#c2-1">四核怎样理解</a><a href="#c2-2">同一条记录会出现在哪里</a><a href="#c2-3">采一批数据，谁搬、谁通知</a></div><div><a class="root" href="#c3">03　开机与板上资源</a><p>把上电、加载系统和运行应用分成三个可以单独检查的阶段。</p><a href="#c3-1">硬件先具备工作条件</a><a href="#c3-2">固件找到系统，系统再启动程序</a><a href="#c3-3">对照板上丝印认接口</a><a href="#c3-4">已经能进入 Linux，怎样核对</a></div></section><section><h2>从计算到运动</h2><div><a class="root" href="#c4">04　运动控制与反馈</a><p>先看位置怎样量出来，再看程序如何根据误差修正动作。</p><a href="#c4-1">从计数得到位置</a><a href="#c4-2">闭环怎样修正</a><a href="#c4-3">轨迹和控制器有什么区别</a></div><div><a class="root" href="#c5">05　接口与扩展电路</a><p>分清传递指令的信号、提供能量的功率通道，以及返回位置的反馈通道。</p><a href="#c5-1">先看接收端到底关心什么</a><a href="#c5-2">需要传一串数据时</a><a href="#c5-3">加一块扩展板要解决什么</a></div><div><a class="root" href="#c6">06　设备树与引脚</a><p>沿着应用、驱动、控制器、引脚和板上走线逐层查。</p><a href="#c6-1">一根针脚有几种名字</a><a href="#c6-2">设备树给了系统什么信息</a><a href="#c6-3">找到没有信号的那一层</a></div></section><section><h2>一芯双域</h2><div><a class="root" href="#c7">07　一芯双域与隔离</a><p>把任务的时间要求说清，再决定哪些资源独占、哪些共享。</p><a href="#c7-1">域是怎样划出来的</a><a href="#c7-2">三个常被放在一起的词</a><a href="#c7-3">以一只定时器为例，什么叫交接完整</a></div><div><a class="root" href="#c8">08　共享内存与消息</a><p>从一条“去 100 毫米”的命令，理解共享内存、通知、确认和反馈。</p><a href="#c8-1">消息怎样穿过两个域</a><a href="#c8-2">读懂一份最小消息约定</a><a href="#c8-3">怎样验证通信可靠</a></div></section><section><h2>测量与验证</h2><div><a class="root" href="#c9">09　时序与性能测量</a><p>看懂相邻周期、单轮耗时、截止时间和端到端时延。</p><a href="#c9-1">先给每个事件起名字</a><a href="#c9-2">周期偏差、启动迟到和超时</a><a href="#c9-3">怎样做一次能复查的测试</a></div><div><a class="root" href="#c10">10　项目实施与排查</a><p>先证明读数和消息正确，再测准时性，最后验证实际运动。</p><a href="#c10-1">第一步，列出资源归属</a><a href="#c10-2">第二步，用现象决定先查哪一层</a><a href="#c10-3">第三步，准备一份能复现的记录</a><a href="#c10-4">最后，用一段话讲完整个系统</a></div></section></div><div id="atlas"><h1>图解手册</h1><p>点击图上方的标题，回到该章讲解。手机上点图可放大，再左右滑动。</p><section id="f1"><a href="#c1">01　飞腾派到底是什么？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="13" y="12" width="694" height="244" rx="9" fill="white" stroke="#cad7dc"/><text x="135" y="45" text-anchor="middle" fill="#193850" font-size="20" font-weight="700">飞腾派 V3  ·  整板</text><rect x="32" y="62" width="404" height="174" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="227" y="96" text-anchor="middle" fill="#08766c" font-size="20" font-weight="700">E2000Q  ·  主芯片</text><rect x="49" y="114" width="194" height="102" rx="9" fill="#193850" stroke="#193850"/><text x="146.0" y="165.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">四个 CPU 核心</text><text x="146.0" y="187.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">执行指令</text><rect x="258" y="114" width="160" height="102" rx="9" fill="white" stroke="#cad7dc"/><text x="338.0" y="165.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">控制器</text><text x="338.0" y="187.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">管理输入输出</text><rect x="470" y="62" width="214" height="76" rx="9" fill="white" stroke="#cad7dc"/><text x="577.0" y="100.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">DDR4 内存</text><text x="577.0" y="122.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">存放运行数据</text><rect x="470" y="160" width="214" height="76" rx="9" fill="#fff0df" stroke="#efd1ac"/><text x="577.0" y="198.0" text-anchor="middle" fill="#af591d" font-size="19" font-weight="600">板上连接器</text><text x="577.0" y="220.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">连接外部设备</text></svg><figcaption><strong>图 01　板与芯片的包含关系</strong>　从外框往里读。板上除了主芯片，还有独立的内存和连接器。</figcaption></figure></section><section id="f2"><a href="#c2">02　程序运行时，数据放在哪？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="32" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="128.0" y="71.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">采集设备</text><text x="128.0" y="93.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">接收样本</text><rect x="262.0" y="32" width="196.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="360.0" y="71.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">DMA</text><text x="360.0" y="93.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">搬运数据</text><defs><marker id="p2-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M226.0 71h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p2-7)"/><rect x="494.0" y="32" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="592.0" y="71.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">DDR</text><text x="592.0" y="93.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">保存样本</text><defs><marker id="p2-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M458.0 71h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p2-12)"/><rect x="262" y="164" width="196" height="74" rx="9" fill="#193850" stroke="#193850"/><text x="360.0" y="201.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">CPU 核心</text><text x="360.0" y="223.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">处理样本</text><defs><marker id="p2-17" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M360 110V161" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p2-17)"/><text x="286" y="143" text-anchor="middle" fill="#af591d" font-size="16" font-weight="500">传输完成</text><defs><marker id="p2-20" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M592 110V201H461" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p2-20)"/><text x="522" y="183" text-anchor="middle" fill="#08766c" font-size="16" font-weight="500">读取样本</text></svg><figcaption><strong>图 02　一次采样的数据路径</strong>　实线表示数据移动，虚线表示事件通知。图中选择了支持 DMA 的采集设备。</figcaption></figure></section><section id="f3"><a href="#c3">03　从上电到桌面，发生了什么？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="42" width="138.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="99.0" y="81.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">硬件准备</text><text x="99.0" y="103.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">电源与复位</text><rect x="204.0" y="42" width="138.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="273.0" y="81.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">引导程序</text><text x="273.0" y="103.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">加载内核</text><defs><marker id="p3-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M168.0 81h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p3-7)"/><rect x="378.0" y="42" width="138.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="447.0" y="81.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">Linux 内核</text><text x="447.0" y="103.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">识别设备</text><defs><marker id="p3-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M342.0 81h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p3-12)"/><rect x="552.0" y="42" width="138.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="621.0" y="81.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">用户程序</text><text x="621.0" y="103.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">服务与界面</text><defs><marker id="p3-17" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M516.0 81h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p3-17)"/><defs><marker id="p3-19" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M99 124v40" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p3-19)"/><text x="99" y="199" text-anchor="middle" fill="#193850" font-size="18" font-weight="500">供电状态</text><defs><marker id="p3-22" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M273 124v40" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p3-22)"/><text x="273" y="199" text-anchor="middle" fill="#193850" font-size="18" font-weight="500">引导日志</text><defs><marker id="p3-25" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M447 124v40" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p3-25)"/><text x="447" y="199" text-anchor="middle" fill="#193850" font-size="18" font-weight="500">内核日志</text><defs><marker id="p3-28" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M621 124v40" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p3-28)"/><text x="621" y="199" text-anchor="middle" fill="#193850" font-size="18" font-weight="500">登录提示</text><text x="360" y="243" text-anchor="middle" fill="#08766c" font-size="16" font-weight="500">越靠后的证据，能确认的启动阶段越多。</text></svg><figcaption><strong>图 03　启动顺序与故障位置</strong>　从左往右找最后一个确认成功的环节。下排给出每一步可观察的证据。</figcaption></figure></section><section id="f4"><a href="#c4">04　滑台怎么知道自己走了多远？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="30" width="138.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="99.0" y="69.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">目标位置</text><text x="99.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">100 mm</text><rect x="204.0" y="30" width="138.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="273.0" y="69.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">控制程序</text><text x="273.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">比较与修正</text><defs><marker id="p4-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M168.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-7)"/><rect x="378.0" y="30" width="138.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="447.0" y="69.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">驱动器</text><text x="447.0" y="91.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">调节电流</text><defs><marker id="p4-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M342.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-12)"/><rect x="552.0" y="30" width="138.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="621.0" y="69.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">滑台</text><text x="621.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">实际运动</text><defs><marker id="p4-17" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M516.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-17)"/><rect x="374" y="160" width="180" height="80" rx="9" fill="#fff0df" stroke="#efd1ac"/><text x="464.0" y="200.0" text-anchor="middle" fill="#af591d" font-size="19" font-weight="600">编码器</text><text x="464.0" y="222.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">估算位置</text><defs><marker id="p4-22" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M621 108V200H557" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-22)"/><defs><marker id="p4-24" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M374 200H273V111" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p4-24)"/><text x="147" y="192" text-anchor="middle" fill="#af591d" font-size="18" font-weight="500">反馈位置 80 mm</text><text x="147" y="218" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">误差 +20 mm</text></svg><figcaption><strong>图 04　位置闭环</strong>　顺着箭头走一圈。目标由人给出，反馈来自测量，只有后者能说明实际运动。</figcaption></figure></section><section id="f5"><a href="#c5">05　一条指令怎样变成运动？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="30" width="196.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="128.0" y="69.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">开发板</text><text x="128.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">发送指令</text><rect x="262.0" y="30" width="196.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="360.0" y="69.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">电机驱动器</text><text x="360.0" y="91.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">调节电流</text><defs><marker id="p5-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M226.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p5-7)"/><rect x="494.0" y="30" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="592.0" y="69.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">电机</text><text x="592.0" y="91.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">带动负载</text><defs><marker id="p5-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M458.0 69h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p5-12)"/><rect x="262" y="164" width="196" height="76" rx="9" fill="#fff0df" stroke="#efd1ac"/><text x="360.0" y="202.0" text-anchor="middle" fill="#af591d" font-size="19" font-weight="600">驱动电源</text><text x="360.0" y="224.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">提供能量</text><defs><marker id="p5-17" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M360 164V111" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p5-17)"/><defs><marker id="p5-19" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M592 108V136H128V111" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#p5-19)"/><text x="133" y="175" text-anchor="middle" fill="#08766c" font-size="17" font-weight="500">编码器反馈</text></svg><figcaption><strong>图 05　信号和能量的不同路径</strong>　上排传递动作要求，下方提供能量和测量反馈。这是功能示意图，不能当接线图。</figcaption></figure></section><section id="f6"><a href="#c6">06　程序发了数据，为什么排针没信号？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="26" y="18" width="324" height="52" rx="9" fill="#193850" stroke="#193850"/><text x="188.0" y="50.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">J1　多功能接口</text><rect x="26" y="80" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="63" y="111" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">8</text><text x="218" y="111" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">UART_TXD</text><rect x="26" y="137" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="63" y="168" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">10</text><text x="218" y="168" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">UART_RXD</text><rect x="26" y="194" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="63" y="225" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">12</text><text x="218" y="225" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">I2S_BCLK_3V3</text><rect x="370" y="18" width="324" height="52" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="532.0" y="50.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">J2　调试接口所在位置</text><rect x="370" y="80" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="407" y="111" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">8</text><text x="562" y="111" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">DEBUG_UART1_TXD</text><rect x="370" y="137" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="407" y="168" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">10</text><text x="562" y="168" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">DEBUG_UART1_RXD</text><rect x="370" y="194" width="324" height="48" rx="9" fill="white" stroke="#cad7dc"/><text x="407" y="225" text-anchor="middle" fill="#08766c" font-size="19" font-weight="700">12</text><text x="562" y="225" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">GND</text></svg><figcaption><strong>图 06　J1 与 J2 的同号脚对照</strong>　这是规格书中的信号名称对照，左右两列是不同连接器，不表示实体排列或电气连接。</figcaption></figure></section><section id="f7"><a href="#c7">07　为什么要让两套软件同时运行？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="25" y="20" width="320" height="92" rx="9" fill="#193850" stroke="#193850"/><text x="185.0" y="66.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">管理域  /  Linux</text><text x="185.0" y="88.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">界面、网络、文件</text><rect x="375" y="20" width="320" height="92" rx="9" fill="#193850" stroke="#193850"/><text x="535.0" y="66.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">实时域  /  RTOS 或裸机</text><text x="535.0" y="88.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">定时采样、计算与输出</text><rect x="25" y="145" width="670" height="48" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="360.0" y="175.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">约定共享的内存区域　·　目标与反馈</text><defs><marker id="p7-9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M156 112v30" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p7-9)"/><defs><marker id="p7-11" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M206 145v-30" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p7-11)"/><defs><marker id="p7-13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M505 112v30" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p7-13)"/><defs><marker id="p7-15" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M555 145v-30" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p7-15)"/><text x="360" y="236" text-anchor="middle" fill="#af591d" font-size="17" font-weight="500">仍可能竞争同一条内存通道或片上互联</text></svg><figcaption><strong>图 07　一颗芯片内的两类任务</strong>　两个域都有自己的工作资源。绿色中间带表示双方约定共享的区域，底部提醒仍会竞争的资源。</figcaption></figure></section><section id="f8"><a href="#c8">08　两个系统怎样说清同一件事？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="24" y="10" width="166" height="46" rx="9" fill="#193850" stroke="#193850"/><text x="107.0" y="39.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">管理域</text><defs><marker id="p8-3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M107 56V257" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="none"/><rect x="530" y="10" width="166" height="46" rx="9" fill="#193850" stroke="#193850"/><text x="613.0" y="39.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">实时域</text><defs><marker id="p8-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#566d7a"/></marker></defs><path d="M613 56V257" fill="none" stroke="#566d7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="none"/><defs><marker id="p8-9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M107 100H610" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p8-9)"/><text x="360" y="90" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">① 任务 7　目标 100 mm</text><defs><marker id="p8-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#af591d"/></marker></defs><path d="M613 149H110" fill="none" stroke="#af591d" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p8-12)"/><text x="360" y="139" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">② 已接受　ACK</text><defs><marker id="p8-15" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M613 198H110" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p8-15)"/><text x="360" y="188" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">③ 运动中　位置 80 mm</text><defs><marker id="p8-18" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M613 247H110" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p8-18)"/><text x="360" y="237" text-anchor="middle" fill="#193850" font-size="17" font-weight="500">④ 已满足到达条件　DONE</text></svg><figcaption><strong>图 08　一条任务的消息时序</strong>　时间向下。箭头从发送方指向接收方。第三条消息到来时，任务仍在执行。</figcaption></figure></section><section id="f9"><a href="#c9">09　每秒执行一千次，就算准时吗？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><text x="360" y="37" text-anchor="middle" fill="#566d7a" font-size="17" font-weight="500">启动时刻（微秒）</text><defs><marker id="p9-2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M48 103H690" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p9-2)"/><defs><marker id="p9-4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M60 88v28" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="none"/><text x="60" y="78" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">0</text><defs><marker id="p9-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M260 88v28" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="none"/><text x="260" y="78" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">1000</text><defs><marker id="p9-10" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M462 88v28" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="none"/><text x="462" y="78" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">2010</text><defs><marker id="p9-13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#193850"/></marker></defs><path d="M660 88v28" fill="none" stroke="#193850" stroke-width="2.2" stroke-dasharray="none" marker-end="none"/><text x="660" y="78" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">3000</text><rect x="65" y="131" width="190.0" height="86" rx="9" fill="white" stroke="#cad7dc"/><text x="160.0" y="174.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">1000 μs</text><text x="160.0" y="196.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">周期偏差  0</text><rect x="265" y="131" width="192.0" height="86" rx="9" fill="#fff0df" stroke="#efd1ac"/><text x="361.0" y="174.0" text-anchor="middle" fill="#af591d" font-size="19" font-weight="600">1010 μs</text><text x="361.0" y="196.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">周期偏差  +10</text><rect x="467" y="131" width="188.0" height="86" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="561.0" y="174.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">990 μs</text><text x="561.0" y="196.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">周期偏差  −10</text><text x="360" y="248" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">目标周期 1000 微秒　·　四次启动形成三个间隔</text></svg><figcaption><strong>图 09　同一组数据里的三段间隔</strong>　黑色刻线是启动事件。三段间隔的平均值正确，中间一次仍然晚了 10 微秒。</figcaption></figure></section><section id="f10"><a href="#c10">10　怎样把知识变成可检查的项目？　→</a><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268" font-family="Microsoft YaHei, PingFang SC, sans-serif"><rect width="720" height="268" fill="#f4f7f7"/><rect x="30.0" y="27" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="128.0" y="66.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">模拟位置</text><text x="128.0" y="88.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">核对换算</text><rect x="262.0" y="27" width="196.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="360.0" y="66.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">分配资源</text><text x="360.0" y="88.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">确认归属</text><defs><marker id="p10-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M226.0 66h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-7)"/><rect x="494.0" y="27" width="196.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="592.0" y="66.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">传递消息</text><text x="592.0" y="88.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">检查编号</text><defs><marker id="p10-12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M458.0 66h33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-12)"/><rect x="30.0" y="165" width="196.0" height="78" rx="9" fill="#193850" stroke="#193850"/><text x="128.0" y="204.0" text-anchor="middle" fill="white" font-size="19" font-weight="600">实物验证</text><text x="128.0" y="226.0" text-anchor="middle" fill="#d2e3ea" font-size="16" font-weight="500">检查反馈</text><rect x="262.0" y="165" width="196.0" height="78" rx="9" fill="#dff2ed" stroke="#99d0c2"/><text x="360.0" y="204.0" text-anchor="middle" fill="#08766c" font-size="19" font-weight="600">空载检查</text><text x="360.0" y="226.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">观察波形</text><defs><marker id="p10-20" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M262 204h-33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-20)"/><rect x="494.0" y="165" width="196.0" height="78" rx="9" fill="white" stroke="#cad7dc"/><text x="592.0" y="204.0" text-anchor="middle" fill="#193850" font-size="19" font-weight="600">定时运行</text><text x="592.0" y="226.0" text-anchor="middle" fill="#566d7a" font-size="16" font-weight="500">记录时刻</text><defs><marker id="p10-25" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M494 204h-33" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-25)"/><defs><marker id="p10-27" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#08766c"/></marker></defs><path d="M592 105V162" fill="none" stroke="#08766c" stroke-width="2.2" stroke-dasharray="none" marker-end="url(#p10-27)"/></svg><figcaption><strong>图 10　从模拟到实物的验证顺序</strong>　箭头表示下一项依赖上一项的结果。某一步出错时，保留已通过的记录，只查新加入的部分。</figcaption></figure></section></div><div id="refs"><h3>资料依据与适用范围</h3>
+<ul>
+<li><a href="https://img.iceasy.com/product/product/files/202505/8a8a8a1a96af29f20196af29f2e40000.pdf">萤火工场《飞腾派硬件规格书》3.0，2025 年 1 月</a>　查第 4 页的配置、第 16～18 页的排针和调试口、第 21 页的版本差异。图中引脚名按 V3.0 整理，使用前核对手中板卡。</li>
+<li><a href="https://docs.kernel.org/devicetree/usage-model.html">Linux 内核文档 · 设备树</a>　理解系统怎样发现设备。</li>
+<li><a href="https://github.com/siemens/jailhouse">Jailhouse 项目</a>　理解静态分区与资源分配。通用项目说明不代表特定板卡已经适配。</li>
+<li><a href="https://openamp.readthedocs.io/en/latest/docs/porting_guide.html">OpenAMP 移植说明</a> 与 <a href="https://docs.kernel.org/staging/rpmsg.html">Linux RPMsg 文档</a>　查通信组件和端点。</li>
+<li><a href="https://github.com/DX3906e2/IC-Competition-2027/tree/97afcc5ee961a10b12670d0fc9591e5094e9ad90">项目原始版本 97afcc5</a>　本文沿用项目对主芯片的 E2000Q 称呼。规格书第 4 页写作飞腾定制四核处理器。具体料号以板卡资料为准。</li>
+</ul>
+<p>本文的双域划分和滑台案例用于教学，未在实体板上测试。比赛允许的平台、评分阈值和演示要求按当届指南核对。</p></div><div id="matches"></div></main></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],nav=$('nav'),input=$('input'),matches=$('#matches')
+function show(id){all('main>*').forEach(x=>x.hidden=x.id!==id)}
+function go(){
+let hash=location.hash.slice(1),target=document.getElementById(hash),id=target?.closest('article')?.id||(target?.closest('#atlas')?'atlas':['tree','refs'].includes(hash)?hash:'c1')
+show(id);input.value='';nav.classList.remove('open')
+if(id.startsWith('c'))$('#read').href='#'+id
+all('header a,nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id))
+if(target&&target.id!==id)target.scrollIntoView();else window.scrollTo(0,0)
+}
+window.onhashchange=go;$('#menu').onclick=()=>nav.classList.toggle('open')
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash===location.hash&&!a.host)setTimeout(go,0);let f=e.target.closest('figure');if(f)f.classList.toggle('big')})
+function search(){
+let term=input.value.trim().toLowerCase();if(!term){go();return}
+show('matches');matches.replaceChildren();let head=document.createElement('h1');matches.append(head);let n=0
+for(let a of all('article')){
+ let id=a.id,label=a.querySelector('h1').textContent,seen=new Set()
+ for(let el of a.children){
+ if(el.tagName==='H3'){id=el.id;label=el.textContent}
+ let t=el.textContent,pos=t.toLowerCase().indexOf(term)
+ if(pos<0||seen.has(id))continue
+ seen.add(id);n++;let link=document.createElement('a');link.href='#'+id;link.textContent=label;let span=document.createElement('span'),m=document.createElement('mark');m.textContent=t.slice(pos,pos+term.length);span.append(t.slice(Math.max(0,pos-20),pos),m,t.slice(pos+term.length,pos+term.length+48));link.append(span);matches.append(link)
+ }}
+head.textContent=n?n+' 个相关小节':'没有找到，请试试更短的关键词';window.scrollTo(0,0)
+}
+input.oninput=search;input.onkeydown=e=>{if(e.key==='Enter'){search();nav.classList.remove('open')}}
+all('#atlas svg').forEach(svg=>{for(let x of svg.querySelectorAll('marker'))x.id+='a';for(let x of svg.querySelectorAll('[marker-end^="url"]'))x.setAttribute('marker-end',x.getAttribute('marker-end').replace(')','a)'))})
+go()
+</script></html>
